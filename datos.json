@@ -1,0 +1,37 @@
+[
+  {
+    "nombre": "nicolas",
+    "edad": "18",
+    "correo": "nicolasvargas1108@gmail.com",
+    "imagen": "url",
+    "clave": "x123"
+  },
+  {
+    "nombre": "camilo",
+    "edad": "17",
+    "correo": "camilo@gmail.com",
+    "imagen": "url",
+    "clave": "x124"
+  },
+  {
+    "nombre": "vargas",
+    "edad": "18",
+    "correo": "nicolas@gmail.com",
+    "imagen": "url",
+    "clave": "x321"
+  },
+  {
+    "nombre": "ni",
+    "edad": "18",
+    "correo": "n@gmail.com",
+    "clave": "123",
+    "imagen": "/misImagenes/function now() { [native code] }.png"
+  },
+  {
+    "nombre": "n",
+    "edad": "19",
+    "correo": "no@gmail.com",
+    "clave": "1234",
+    "imagen": "/misImagenes/1788798023914.jpg"
+  }
+]
