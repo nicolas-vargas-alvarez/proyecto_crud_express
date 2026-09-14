@@ -1,0 +1,7 @@
+function registroMiddleware(req, res, next){
+    const Fecha = new Date().toISOString()
+    console.log(`[Historial]: ${Fecha}, ${req.method}, ${req.url},${req.ip}`)
+    next()
+}
+
+module.exports = registroMiddleware
