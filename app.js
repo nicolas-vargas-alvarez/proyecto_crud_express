@@ -4,6 +4,7 @@ require('dotenv').config();
 const app = express();
 const registroMiddleware = require("./middleware/registroMiddleware")
 const manejadorErroresMiddleware = require("./middleware/manejadorErroresMiddleware")
+const jwt = require("jsonwebtoken");
 
 
 app.use(express.urlencoded({ extended: true }));
@@ -14,7 +15,7 @@ app.use(registroMiddleware)
 const PUERTO = process.env.MIPUERTO || 3003;
 //importar mis middleware
 
-
+const autenticacioMiddleware = require("./middleware/autenticacionMiddleware")
 
 // Librerías
 const sistemaArchivo = require('fs');
@@ -331,6 +332,42 @@ app.delete(
 app.get("/api/error", (req, res, next)=>{
     next(new Error("Este es un error provocado"))
 })
+
+app.post("/api/login", (req, res) => {
+    console.log("BODY:", req.body);
+    const { nombre, clave } = req.body || {};
+    if (!nombre || !clave) {
+        return res.status(400).json({
+            mensaje: "Falta nombre o clave"
+        });
+    }
+    sistemaArchivo.readFile(rutaMiArchivo, "utf8", (error, datos) => {
+        if (error) {
+            return res.status(500).json({
+                mensaje: "Error al leer datos.json"
+            });
+        }
+        const usuarios = JSON.parse(datos);
+        const usuario = usuarios.find(
+            u => u.nombre === nombre && u.clave === clave
+        );
+        if (!usuario) {
+            return res.status(401).json({
+                mensaje: "Nombre o clave incorrectos"
+            });
+        }
+        const token = jwt.sign(
+            { nombre: usuario.nombre },
+            process.env.JWT_SECRETO,
+            { expiresIn: "1h" }
+        );
+        res.json({
+            mensaje: "Login correcto",
+            token: token
+        });
+    });
+});
+
 
 app.use(manejadorErroresMiddleware)
 app.listen(PUERTO, () => {

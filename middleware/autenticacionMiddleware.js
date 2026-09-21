@@ -1,21 +1,21 @@
-const jwtoken = require("jsonwebtoken")
-const autenticacion = (req, res, next) =>{
-    const token = req.header("campoAutenticar")?.split(" ") [1]
-    if(token){
+const jwt = require("jsonwebtoken");
+const autenticacion = (req, res, next) => {
+    const token = req.header("campoAutenticar")?.split(" ")[1];
+    if (!token) {
         return res.status(401).json({
             Mensaje: "Acceso negado, no provee token"
-        })
+        });
     }
     //verificar token
-    jwtoken.verify(token,process.env.JWT_SECRETO,(error, usuario)=>{
-        if(error){
-            res.status(403).json({
+    jwt.verify(token, process.env.JWT_SECRETO, (error, usuario) => {
+        if (error) {
+            return res.status(403).json({
                 Mensaje: "Token invalido"
-            })
+            });
         }
-        req.usuario = usuario 
-        next()
-    })
-}
+        req.usuario = usuario;
+        next();
+    });
+};
 
-module.exports = autenticacion
+module.exports = autenticacion;
